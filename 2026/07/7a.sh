@@ -14,4 +14,7 @@ else
     done < "$1"
 fi
 
-declare -p lines
+declare -a nodes
+for line in "${lines[@]}"; do
+    printf "%s\n" "$line"
+done
