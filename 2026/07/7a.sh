@@ -15,6 +15,11 @@ else
 fi
 
 declare -a nodes
-for line in "${lines[@]}"; do
+parse_line() {
+    local line="$1"
     printf "%s\n" "$line"
+}
+
+for line in "${lines[@]}"; do
+    parse_line "$line"
 done
