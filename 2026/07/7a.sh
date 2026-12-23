@@ -17,7 +17,8 @@ fi
 declare -a nodes
 parse_line() {
     IFS=' ' read -ra tokens < <(printf "%s" "$1")
-    declare -p tokens
+    nodes+=(${tokens[0]})
+    declare -p nodes
 }
 
 for line in "${lines[@]}"; do
