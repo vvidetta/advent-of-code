@@ -38,4 +38,26 @@ for line in "${lines[@]}"; do
     parse_line "$line"
 done
 
-declare -p nodes
+stack=( )
+
+push() {
+    stack+=( "$1" )
+}
+
+peek() {
+    printf "%s" "${stack[-1]}"
+}
+
+pop() {
+    peek
+    unset stack[-1]
+}
+
+line="${nodes["SHOVEL"]}"
+declare -p line
+
+unset tokens
+IFS=' ' read -ra tokens < <(printf "%s" "$line")
+
+declare -p tokens
+declare -p stack
