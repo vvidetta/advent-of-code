@@ -62,6 +62,6 @@ IFS=' ' read -ra tokens < <(printf "%s" "$line")
 declare -p tokens
 declare -p stack
 
-if [[ " ${tokens[*]} " == *" ${tokens[-1]} "* ]]; then
+if [[ -v nodes[${tokens[-1]}] ]]; then
     echo "node"
 fi
