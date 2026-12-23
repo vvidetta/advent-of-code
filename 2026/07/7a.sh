@@ -22,10 +22,10 @@ parse_line() {
             nodes[${tokens[0]}]=${tokens[3]}
         ;;
         5)
-            nodes[${tokens[0]}]="F ${tokens[2]} ${tokens[4]}"
+            nodes[${tokens[0]}]="${tokens[2]} ${tokens[4]} F"
         ;;
         6)
-            nodes[${tokens[0]}]="B ${tokens[3]} ${tokens[5]}"
+            nodes[${tokens[0]}]="${tokens[3]} ${tokens[5]} B"
         ;;
         *)
             printf "Error: found illegal line %s" "$1">&2
@@ -61,3 +61,15 @@ IFS=' ' read -ra tokens < <(printf "%s" "$line")
 
 declare -p tokens
 declare -p stack
+
+case "${tokens[-1]}" in
+    'F')
+        echo 'Displacement'
+    ;;
+    'B')
+        echo 'Between'
+    ;;
+    *)
+        echo "${tokens[-1]}"
+    ;;
+esac
