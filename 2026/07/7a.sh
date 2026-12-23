@@ -14,13 +14,28 @@ else
     done < "$1"
 fi
 
-declare -a nodes
+declare -A nodes
 parse_line() {
     IFS=' ' read -ra tokens < <(printf "%s" "$1")
-    nodes+=(${tokens[0]})
-    declare -p nodes
+    case ${#tokens[@]} in
+        4)
+            nodes[${tokens[0]}]=${tokens[3]}
+        ;;
+        5)
+            nodes[${tokens[0]}]="F ${tokens[2]} ${tokens[4]}"
+        ;;
+        6)
+            nodes[${tokens[0]}]="B ${tokens[3]} ${tokens[5]}"
+        ;;
+        *)
+            printf "Error: found illegal line %s" "$1">&2
+            exit 1
+        ;;
+    esac
 }
 
 for line in "${lines[@]}"; do
     parse_line "$line"
 done
+
+declare -p nodes
