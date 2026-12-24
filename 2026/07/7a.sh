@@ -41,7 +41,7 @@ done
 stack=( )
 
 push() {
-    stack+=( "$1" )
+    stack+=( "$@" )
 }
 
 peek() {
@@ -53,15 +53,16 @@ pop() {
     unset stack[-1]
 }
 
-line="${nodes["SHOVEL"]}"
-declare -p line
+expand_node() {
+    local tokens=( )
+    IFS=' ' read -ra tokens < <(printf "%s" "${nodes[$1]}")
+    push "${tokens[@]}"
+}
 
-unset tokens
-IFS=' ' read -ra tokens < <(printf "%s" "$line")
+expand_node "SHOVEL"
 
-declare -p tokens
 declare -p stack
 
-if [[ -v nodes[${tokens[-1]}] ]]; then
-    echo "node"
-fi
+    # if [[ -v nodes[${tokens[-1]}] ]]; then
+    #     echo "node"
+    # fi
