@@ -61,16 +61,14 @@ expand_node() {
 
 declare -p stack
 
-top=$(peek)
-if [[ -v nodes[$top]  ]]; then
-    pop >/dev/null
-    expand_node "$top"
-fi
-
-top=$(peek)
-if [[ -v nodes[$top]  ]]; then
-    pop >/dev/null
-    expand_node "$top"
-fi
+while true; do
+    top=$(peek)
+    if [[ -v nodes[$top]  ]]; then
+        pop >/dev/null
+        expand_node "$top"
+    else
+        break
+    fi
+done
 
 declare -p stack
