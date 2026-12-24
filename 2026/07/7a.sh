@@ -59,22 +59,22 @@ expand_node() {
 }
 
 args=( )
-#while true; do
+while true; do
     top=$(peek)
     pop
-    declare -p stack
     if [[ -v nodes[$top]  ]]; then
         expand_node "$top"
     elif [[ "$top" == '>' ]]; then
-        push "${arg[0]}//${arg[1]}"
-        declare -p stack
+        echo "Offset!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1"
+        push "${args[0]}//${args[1]}"
         args=( )
     elif [[ ${#args[@]} -lt 2 ]]; then
         args+=( "$top" )
     else
         break
     fi
+    declare -p stack
     declare -p args
-#done
+done
 
 declare -p stack
