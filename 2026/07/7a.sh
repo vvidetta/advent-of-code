@@ -63,6 +63,10 @@ expand_node "SHOVEL"
 
 declare -p stack
 
-    # if [[ -v nodes[${tokens[-1]}] ]]; then
-    #     echo "node"
-    # fi
+top=$(peek)
+if [[ -v nodes[$top]  ]]; then
+    pop >/dev/null
+    expand_node "$top"
+fi
+
+declare -p stack
