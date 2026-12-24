@@ -38,7 +38,7 @@ for line in "${lines[@]}"; do
     parse_line "$line"
 done
 
-stack=( "SHOVEL" )
+declare -ga stack=( "SHOVEL" )
 
 push() {
     stack+=( "$@" )
@@ -49,7 +49,6 @@ peek() {
 }
 
 pop() {
-    peek
     unset stack[-1]
 }
 
@@ -59,16 +58,23 @@ expand_node() {
     push "${tokens[@]}"
 }
 
-declare -p stack
-
-while true; do
+args=( )
+#while true; do
     top=$(peek)
+    pop
+    declare -p stack
     if [[ -v nodes[$top]  ]]; then
-        pop >/dev/null
         expand_node "$top"
+    elif [[ "$top" == '>' ]]; then
+        push "${arg[0]}//${arg[1]}"
+        declare -p stack
+        args=( )
+    elif [[ ${#args[@]} -lt 2 ]]; then
+        args+=( "$top" )
     else
         break
     fi
-done
+    declare -p args
+#done
 
 declare -p stack
