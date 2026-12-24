@@ -38,7 +38,7 @@ for line in "${lines[@]}"; do
     parse_line "$line"
 done
 
-stack=( )
+stack=( "SHOVEL" )
 
 push() {
     stack+=( "$@" )
@@ -59,9 +59,13 @@ expand_node() {
     push "${tokens[@]}"
 }
 
-expand_node "SHOVEL"
-
 declare -p stack
+
+top=$(peek)
+if [[ -v nodes[$top]  ]]; then
+    pop >/dev/null
+    expand_node "$top"
+fi
 
 top=$(peek)
 if [[ -v nodes[$top]  ]]; then
