@@ -63,8 +63,8 @@ expand_node() {
 
 arg_stack=( )
 while [[ ${#stack[@]} -ne 0 ]]; do
-    declare -p stack
-    declare -p arg_stack
+    # declare -p stack
+    # declare -p arg_stack
     top=$(peek stack)
     pop stack
     if [[ -v nodes[$top]  ]]; then
@@ -86,5 +86,7 @@ while [[ ${#stack[@]} -ne 0 ]]; do
     fi
 done
 
-declare -p stack
-declare -p arg_stack
+# declare -p stack
+# declare -p arg_stack
+
+printf "%s\n" "$(peek arg_stack)"
