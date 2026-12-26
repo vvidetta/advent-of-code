@@ -41,32 +41,35 @@ done
 declare -ga stack=( "SHOVEL" )
 
 push() {
-    stack+=( "$@" )
+    local -n _stack=$1
+    _stack+=( "${@:2}" )
 }
 
 peek() {
-    printf "%s" "${stack[-1]}"
+    local -n _stack=$1
+    printf "%s" "${_stack[-1]}"
 }
 
 pop() {
-    unset stack[-1]
+    local -n _stack=$1
+    unset _stack[-1]
 }
 
 expand_node() {
     local tokens=( )
     IFS=' ' read -ra tokens < <(printf "%s" "${nodes[$1]}")
-    push "${tokens[@]}"
+    push stack "${tokens[@]}"
 }
 
 args=( )
 while true; do
-    top=$(peek)
-    pop
+    top=$(peek stack)
+    pop stack
     if [[ -v nodes[$top]  ]]; then
         expand_node "$top"
     elif [[ "$top" == '>' ]]; then
         echo "Offset!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1"
-        push "${args[0]}//${args[1]}"
+        push stack "${args[0]}//${args[1]}"
         args=( )
     elif [[ ${#args[@]} -lt 2 ]]; then
         args+=( "$top" )
