@@ -70,11 +70,11 @@ while [[ ${#stack[@]} -ne 0 ]]; do
     if [[ -v nodes[$top]  ]]; then
         expand_node "$top"
     elif [[ "$top" == '>' ]]; then
-        arg0=$(peek arg_stack)
+        delta=$(peek arg_stack)
         pop arg_stack
-        arg1=$(peek arg_stack)
+        point=$(peek arg_stack)
         pop arg_stack
-        push stack "($arg0>$arg1)"
+        push stack "($point>$delta)"
     elif [[ "$top" == ':' ]]; then
         arg0=$(peek arg_stack)
         pop arg_stack
