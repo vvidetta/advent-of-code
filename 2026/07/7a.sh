@@ -61,23 +61,30 @@ expand_node() {
     push stack "${tokens[@]}"
 }
 
-args=( )
-while true; do
+arg_stack=( )
+while [[ ${#stack[@]} -ne 0 ]]; do
+    declare -p stack
+    declare -p arg_stack
     top=$(peek stack)
     pop stack
     if [[ -v nodes[$top]  ]]; then
         expand_node "$top"
     elif [[ "$top" == '>' ]]; then
-        echo "Offset!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1"
-        push stack "${args[0]}//${args[1]}"
-        args=( )
-    elif [[ ${#args[@]} -lt 2 ]]; then
-        args+=( "$top" )
+        arg0=$(peek arg_stack)
+        pop arg_stack
+        arg1=$(peek arg_stack)
+        pop arg_stack
+        push stack "($arg0>$arg1)"
+    elif [[ "$top" == ':' ]]; then
+        arg0=$(peek arg_stack)
+        pop arg_stack
+        arg1=$(peek arg_stack)
+        pop arg_stack
+        push stack "($arg0:$arg1)"
     else
-        break
+        push arg_stack "$top"
     fi
-    declare -p stack
-    declare -p args
 done
 
 declare -p stack
+declare -p arg_stack
