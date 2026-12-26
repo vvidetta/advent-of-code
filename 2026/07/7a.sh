@@ -61,6 +61,26 @@ expand_node() {
     push stack "${tokens[@]}"
 }
 
+translate() {
+    local _point=$1
+    local _delta=$2
+    IFS=',' read -r x y < <(printf "%s" "$_point")
+    IFS=',' read -r dx dy < <(printf "%s" "$_delta")
+    nx=$(( x + dx ))
+    ny=$(( y + dy ))
+    push arg_stack "$nx,$ny"
+}
+
+between() {
+    local _p1=$1
+    local _p2=$2
+    IFS=',' read -r x1 y1 < <(printf "%s" "$_p1")
+    IFS=',' read -r x2 y2 < <(printf "%s" "$_p2")
+    nx=$(( (x1 + x2)/2 ))
+    ny=$(( (y1 + y2)/2 ))
+    push arg_stack "$nx,$ny"
+}
+
 arg_stack=( )
 while [[ ${#stack[@]} -ne 0 ]]; do
     # declare -p stack
@@ -74,13 +94,13 @@ while [[ ${#stack[@]} -ne 0 ]]; do
         pop arg_stack
         point=$(peek arg_stack)
         pop arg_stack
-        push stack "($point>$delta)"
+        translate "$point" "$delta"
     elif [[ "$top" == ':' ]]; then
-        arg0=$(peek arg_stack)
+        p1=$(peek arg_stack)
         pop arg_stack
-        arg1=$(peek arg_stack)
+        p2=$(peek arg_stack)
         pop arg_stack
-        push stack "($arg0:$arg1)"
+        between "$p1" "$p2"
     else
         push arg_stack "$top"
     fi
